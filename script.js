@@ -291,3 +291,28 @@ function renderAll() {
 }
 
 renderAll();
+(() => {
+  const welcomeScreen = document.getElementById("welcome-screen");
+  const enterHubBtn = document.getElementById("enter-hub-btn");
+  const studentNameInput = document.getElementById("student-name");
+  const welcomeLabel = document.getElementById("welcome-user-label");
+
+  const savedName = localStorage.getItem("btech_hub_name");
+  if (savedName) {
+    if (studentNameInput) studentNameInput.value = savedName;
+    if (welcomeLabel) welcomeLabel.textContent = savedName;
+  }
+
+  studentNameInput?.addEventListener("input", () => {
+    const val = studentNameInput.value.trim();
+    if (welcomeLabel) welcomeLabel.textContent = val || "Yogesh";
+  });
+
+  enterHubBtn?.addEventListener("click", () => {
+    const name = studentNameInput?.value.trim();
+    if (name) {
+      localStorage.setItem("btech_hub_name", name);
+    }
+    welcomeScreen?.classList.add("hidden");
+  });
+})();
