@@ -93,7 +93,75 @@
 <div id="noteList"></div>
   </div>
 </div>
+<section id="cloud-vault" style="max-width:760px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;">
+  <h3>Cloud PDF & Image Vault</h3>
+  <p style="font-size:14px;opacity:0.85;">Syllabus PDF ya notice image (JPG, PNG, WebP) choose karo.</p>
 
+  <select id="vaultType" style="padding:6px;margin-right:8px;">
+    <option value="all">PDF + Images</option>
+    <option value="pdf">Sirf PDF</option>
+    <option value="image">Sirf Image</option>
+  </select>
+
+  <input type="file" id="vaultFile" accept="application/pdf,.pdf,image/*" />
+  <button id="uploadBtn" type="button">Upload to Cloud</button>
+  <p id="vaultStatus"></p>
+  <ul id="vaultList" style="list-style:none;padding:0;"></ul>
+</section>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://encobtecyoiyhcxzadqt.supabase.co';
+  const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
+  const BUCKET = 'college-docs';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const typeSelect = document.getElementById('vaultType');
+  const fileInput = document.getElementById('vaultFile');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const statusEl = document.getElementById('vaultStatus');
+  const listEl = document.getElementById('vaultList');
+
+  typeSelect.addEventListener('change', () => {
+    if (typeSelect.value === 'pdf') {
+      fileInput.accept = 'application/pdf,.pdf';
+    } else if (typeSelect.value === 'image') {
+      fileInput.accept = 'image/*';
+    } else {
+      fileInput.accept = 'application/pdf,.pdf,image/*';
+    }
+    fileInput.value = '';
+  });
+
+  function isImageFile(name) {
+    return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
+  }
+
+  async function loadFiles() {
+    listEl.innerHTML = 'Loading...';
+    const { data, error } = await supabase.storage.from(BUCKET).list('', {
+      limit: 100,
+      sortBy: { column: 'created_at', order: 'desc' }
+    });
+
+    if (error) {
+      listEl.innerHTML = `<li>Error: ${error.message}</li>`;
+      return;
+    }
+
+    listEl.innerHTML = '';
+    for (const item of data || []) {
+      if (!item.name || item.name === '.emptyFolderPlaceholder') continue;
+      const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(item.name);
+
+      const li = document.createElement('li');
+      li.style.cssText = 'display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px;border:1px solid #334155;border-radius:8px;';
+
+      const preview = isImageFile(item.name)
+        ? `<img src="${pub.publicUrl}" alt="${item.name}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;" />`
+        : `<span style="padding:8px 10px;border:1px solid #64748b;border-radius:6px;font-size:12px;">PDF</span>`;
 <!-- Welcome screen yahan hona chahiye (script.js se UPAR) -->
 <div id="welcome-screen" class="welcome-overlay">
   <div class="welcome-card">
