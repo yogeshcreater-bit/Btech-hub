@@ -1,247 +1,491 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>B.Tech 1st Year Hub</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.82);
+      --card: rgba(18, 28, 49, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --gold: #f5c76b;
+      --indigo: #6366f1;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 199, 107, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.18), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    .lux-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(245, 199, 107, 0.18), rgba(99, 102, 241, 0.2));
+      border: 1px solid rgba(245, 199, 107, 0.4);
+      color: var(--text);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .id-chip-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      color: #090d16;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .id-chip-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .id-chip-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .id-chip-name { font-size: 13px; font-weight: 700; }
+    .id-chip-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      color: var(--cyan);
+    }
+
+    .title-wrap p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lux-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px;
+      margin: 6px 0 24px;
+      border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .lux-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .lux-nav a svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .lux-nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .lux-nav a.active {
+      color: #090d16;
+      background: linear-gradient(135deg, var(--gold), #fde68a);
+      box-shadow: 0 6px 20px rgba(245, 199, 107, 0.28);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: #f8fafc;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input, select {
+      background: #090f1d;
+      color: var(--text);
+      border: 1px solid #2b3a55;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(9, 15, 29, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .item button {
+      padding: 6px 10px;
+      font-size: 12px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .sgpa-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(9, 15, 29, 0.85);
+      border: 1px solid rgba(245, 199, 107, 0.25);
+    }
+  </style>
 </head>
 <body>
   <div class="container">
-    <header class="top-bar">
-      <div>
-        <h1>B.Tech 1st Year Hub</h1>
-        <p class="subtitle">All-in-One Student Dashboard (Offline Auto-Save)</p>
+    <header class="lux-header">
+      <div class="brand-left">
+        <a href="/id-card.html" class="id-chip" title="Open Student ID Card">
+          <span class="id-chip-avatar" id="navAvatar">BJ</span>
+          <span class="id-chip-meta">
+            <span class="id-chip-name" id="navStudentName">Student ID</span>
+            <span class="id-chip-sub" id="navStudentRoll">Tap to edit</span>
+          </span>
+        </a>
+        <div class="title-wrap">
+          <h1>B.Tech 1st Year Hub</h1>
+          <p>All-in-One Student Dashboard (Offline Auto-Save)</p>
+        </div>
       </div>
-      <div class="backup-actions">
-        <button class="btn-secondary" onclick="exportBackup()">Export JSON</button>
-        <label class="btn-secondary upload-label">
+
+      <div class="top-actions">
+        <button class="btn-ghost" id="exportBtn" type="button">Export JSON</button>
+        <label class="btn-ghost" style="cursor:pointer;display:inline-flex;align-items:center;">
           Import JSON
-          <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" hidden />
+          <input id="importInput" type="file" accept="application/json" style="display:none;" />
         </label>
       </div>
     </header>
-<nav style="display:flex; gap:12px; flex-wrap:wrap; padding:10px 14px; margin:12px 0; border:1px solid #cbd5e1; border-radius:10px; background:#ffffff;">
-        <a href="/">Vault</a>
-        <a href="/id-card.html">ID Card</a>
-        <a href="/syllabus.html">Syllabus</a>
-        <a href="/tools.html">Timer &amp; Alerts</a>
-      </nav>
-    <!-- Exam Countdown -->
-    <div class="card">
+
+    <nav class="lux-nav" aria-label="Primary">
+      <a href="/" class="active">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>Vault</span>
+      </a>
+      <a href="/id-card.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+        <span>ID Card</span>
+      </a>
+      <a href="/syllabus.html">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Syllabus</span>
+      </a>
+      <a href="/tools.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5"/></svg>
+        <span>Timers</span>
+      </a>
+    </nav>
+
+    <section class="panel">
       <h2>Exam Countdown</h2>
-      <div class="input-group">
-        <input type="text" id="examName" placeholder="Exam / Practical (e.g. End-Sem Maths)" />
-        <input type="date" id="examDate" />
-        <button onclick="addExam()">Add</button>
+      <div class="row">
+        <input id="examTitle" type="text" placeholder="Exam / Practical (e.g. End-Sem Maths)" />
+        <input id="examDate" type="date" />
+        <button class="btn-primary" id="addExamBtn" type="button">Add</button>
       </div>
-      <div id="examList"></div>
-    </div>
+      <div class="list" id="examList"></div>
+    </section>
 
-    <!-- Attendance + Bunk Calculator -->
-    <div class="card">
+    <section class="panel">
       <h2>Attendance &amp; Bunk Calculator (75% Target)</h2>
-      <div class="input-group">
-        <input type="text" id="subjectName" placeholder="Subject name (e.g. Maths)" />
-        <button onclick="addSubject()">Add</button>
+      <div class="row">
+        <input id="attSubject" type="text" placeholder="Subject name (e.g. Maths)" />
+        <button class="btn-primary" id="addAttBtn" type="button">Add</button>
       </div>
-      <div id="subjectList"></div>
-    </div>
+      <div class="list" id="attList"></div>
+    </section>
 
-    <!-- Target SGPA Simulator -->
-    <div class="card">
+    <section class="panel">
       <h2>Target SGPA Simulator</h2>
-      <div class="input-group">
-        <input type="text" id="gpaSub" placeholder="Subject" />
-        <input type="number" id="gpaCredits" placeholder="Credits" min="1" max="6" step="0.5" />
-        <select id="gpaGrade">
+      <div class="row">
+        <input id="sgpaSub" type="text" placeholder="Subject" />
+        <input id="sgpaCred" type="number" min="1" max="10" step="0.5" placeholder="Credits" />
+        <select id="sgpaGrade">
           <option value="10">O / A+ (10)</option>
           <option value="9">A (9)</option>
           <option value="8">B+ (8)</option>
           <option value="7">B (7)</option>
           <option value="6">C (6)</option>
-          <option value="5">D (5)</option>
-          <option value="0">F (0)</option>
         </select>
-        <button onclick="addGpaRow()">Add</button>
+        <button class="btn-primary" id="addSgpaBtn" type="button">Add</button>
       </div>
-      <div id="gpaList"></div>
-      <div class="result-box">
-        <strong>Projected SGPA: <span id="sgpaResult">0.00</span></strong>
-      </div>
-    </div>
-
-    <!-- Assignment & Lab File Tracker -->
-    <div class="card">
-      <h2>Assignments &amp; Lab Files</h2>
-      <div class="input-group">
-        <input type="text" id="taskSub" placeholder="Subject (e.g. BEE)" />
-        <input type="text" id="taskTitle" placeholder="Task / Lab file name" />
-        <input type="date" id="taskDue" />
-        <button onclick="addTask()">Add</button>
-      </div>
-      <div id="taskList"></div>
-    </div>
-
-    <!-- Notes & Links Vault -->
-    <div class="card">
-      <h2>Notes, Syllabus &amp; Links Vault</h2>
-      <div class="input-group">
-        <input type="text" id="noteSub" placeholder="Subject (e.g. Physics)" />
-        <input type="text" id="noteTitle" placeholder="Title (e.g. Unit 1 PDF)" />
-        <input type="url" id="noteUrl" placeholder="https://drive.google.com/..." />
-        <button onclick="addNote()">Save Link</button>
-      </div>
-      <div id="noteList"></div>
-    </div>
-
-    <section id="cloud-vault" style="max-width:760px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;">
-      <h3>Cloud PDF &amp; Image Vault</h3>
-      <p style="font-size:14px;opacity:0.85;">Syllabus PDF ya notice image (JPG, PNG, WebP) choose karo.</p>
-
-      <select id="vaultType" style="padding:6px;margin-right:8px;">
-        <option value="all">PDF + Images</option>
-        <option value="pdf">Sirf PDF</option>
-        <option value="image">Sirf Image</option>
-      </select>
-      <input type="file" id="vaultFile" accept="application/pdf,.pdf,image/*" />
-      <button id="uploadBtn" type="button">Upload to Cloud</button>
-      <p id="vaultStatus"></p>
-      <ul id="vaultList" style="list-style:none;padding:0;"></ul>
+      <div class="list" id="sgpaList"></div>
+      <div class="sgpa-box" id="sgpaResult">Projected SGPA: 0</div>
     </section>
   </div>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+  <script>
+    const HUB_KEY = 'btech_hub_dashboard_v1';
+    const ID_KEY = 'btech_hub_id_card_v2';
 
-    const SUPABASE_URL = 'https://encobtecyoiyhcxzadqt.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_7gzBGYRm06-U8QJ4tEkEUw_vyuHh3ii';
-    const BUCKET = 'college-docs';
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const typeSelect = document.getElementById('vaultType');
-    const fileInput = document.getElementById('vaultFile');
-    const uploadBtn = document.getElementById('uploadBtn');
-    const statusEl = document.getElementById('vaultStatus');
-    const listEl = document.getElementById('vaultList');
-
-    typeSelect.addEventListener('change', () => {
-      if (typeSelect.value === 'pdf') {
-        fileInput.accept = 'application/pdf,.pdf';
-      } else if (typeSelect.value === 'image') {
-        fileInput.accept = 'image/*';
-      } else {
-        fileInput.accept = 'application/pdf,.pdf,image/*';
+    const state = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(HUB_KEY) || '{}');
+      } catch (_) {
+        return {};
       }
-      fileInput.value = '';
-    });
+    })();
 
-    function isImageFile(name) {
-      return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
+    state.exams = Array.isArray(state.exams) ? state.exams : [];
+    state.attendance = Array.isArray(state.attendance) ? state.attendance : [];
+    state.sgpa = Array.isArray(state.sgpa) ? state.sgpa : [];
+
+    function persist() {
+      localStorage.setItem(HUB_KEY, JSON.stringify(state));
     }
 
-    function setStatus(msg, isError = false) {
-      if (!statusEl) return;
-      statusEl.textContent = msg;
-      statusEl.style.color = isError ? '#f87171' : '#38bdf8';
-    }
-
-    async function loadFiles() {
-      if (!listEl) return;
-      listEl.innerHTML = '<li>Loading...</li>';
-
-      const { data, error } = await supabase.storage.from(BUCKET).list('', {
-        limit: 100,
-        sortBy: { column: 'created_at', order: 'desc' }
-      });
-
-      if (error) {
-        listEl.innerHTML = `<li>Error: ${error.message}</li>`;
-        return;
-      }
-
-      listEl.innerHTML = '';
-      for (const item of data || []) {
-        if (!item.name || item.name === '.emptyFolderPlaceholder') continue;
-        const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(item.name);
-
-        const li = document.createElement('li');
-        li.style.cssText = 'display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px;border:1px solid #334155;border-radius:8px;';
-
-        const preview = isImageFile(item.name)
-          ? `<img src="${pub.publicUrl}" alt="${item.name}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;" />`
-          : `<span style="padding:8px 10px;border:1px solid #64748b;border-radius:6px;font-size:12px;">PDF</span>`;
-
-        const link = document.createElement('a');
-        link.href = pub.publicUrl;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = item.name;
-        link.style.cssText = 'color:#e2e8f0;text-decoration:none;flex:1;word-break:break-all;';
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.textContent = 'Delete';
-        delBtn.onclick = async () => {
-          const { error: delErr } = await supabase.storage.from(BUCKET).remove([item.name]);
-          if (delErr) {
-            setStatus(`Delete failed: ${delErr.message}`, true);
-            return;
+    function syncIdChip() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ID_KEY) || 'null');
+        if (!saved) return;
+        const av = document.getElementById('navAvatar');
+        const nameEl = document.getElementById('navStudentName');
+        const rollEl = document.getElementById('navStudentRoll');
+        if (saved.fullName && nameEl) nameEl.textContent = saved.fullName;
+        if (saved.rollNo && rollEl) rollEl.textContent = saved.rollNo;
+        if (av) {
+          if (saved.photoDataUrl) {
+            av.innerHTML = `<img src="${saved.photoDataUrl}" alt="Profile" />`;
+          } else if (saved.fullName) {
+            av.textContent = saved.fullName.trim().split(/\s+/).slice(0, 2).map(p => p[0]?.toUpperCase() || '').join('');
           }
-          setStatus(`Deleted: ${item.name}`);
-          loadFiles();
-        };
-
-        li.innerHTML = preview;
-        li.append(link, delBtn);
-        listEl.appendChild(li);
-      }
+        }
+      } catch (_) {}
     }
 
-    uploadBtn?.addEventListener('click', async () => {
-      const file = fileInput?.files?.[0];
-      if (!file) {
-        setStatus('Pehle file choose karo.', true);
-        return;
-      }
-
-      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-      setStatus('Uploading...');
-
-      const { error } = await supabase.storage.from(BUCKET).upload(safeName, file, {
-        upsert: false
+    function renderExams() {
+      const box = document.getElementById('examList');
+      box.innerHTML = '';
+      state.exams.forEach((ex, i) => {
+        const days = Math.ceil((new Date(ex.date + 'T23:59:59') - new Date()) / 86400000);
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<span><strong>${ex.title}</strong> — ${ex.date} (${Number.isNaN(days) ? '--' : days + ' days'})</span><button type="button">Delete</button>`;
+        div.querySelector('button').onclick = () => { state.exams.splice(i, 1); persist(); renderExams(); };
+        box.appendChild(div);
       });
+    }
 
-      if (error) {
-        setStatus(`Upload failed: ${error.message}`, true);
-        return;
-      }
+    function renderAttendance() {
+      const box = document.getElementById('attList');
+      box.innerHTML = '';
+      state.attendance.forEach((row, i) => {
+        const pct = row.total ? ((row.attended / row.total) * 100).toFixed(1) : '0.0';
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <span><strong>${row.subject}</strong>: ${row.attended}/${row.total} (${pct}%)</span>
+          <span class="row" style="gap:6px;">
+            <button type="button" class="pBtn">+P</button>
+            <button type="button" class="aBtn">+A</button>
+            <button type="button" class="dBtn">Del</button>
+          </span>`;
+        div.querySelector('.pBtn').onclick = () => { row.attended++; row.total++; persist(); renderAttendance(); };
+        div.querySelector('.aBtn').onclick = () => { row.total++; persist(); renderAttendance(); };
+        div.querySelector('.dBtn').onclick = () => { state.attendance.splice(i, 1); persist(); renderAttendance(); };
+        box.appendChild(div);
+      });
+    }
 
-      fileInput.value = '';
-      setStatus(`Uploaded: ${safeName}`);
-      loadFiles();
-    });
+    function renderSgpa() {
+      const box = document.getElementById('sgpaList');
+      box.innerHTML = '';
+      let pts = 0;
+      let creds = 0;
+      state.sgpa.forEach((item, i) => {
+        pts += item.credits * item.grade;
+        creds += item.credits;
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<span><strong>${item.subject}</strong> • ${item.credits} cr • GP ${item.grade}</span><button type="button">Delete</button>`;
+        div.querySelector('button').onclick = () => { state.sgpa.splice(i, 1); persist(); renderSgpa(); };
+        box.appendChild(div);
+      });
+      const sgpa = creds ? (pts / creds).toFixed(2) : '0';
+      document.getElementById('sgpaResult').textContent = `Projected SGPA: ${sgpa}`;
+    }
 
-    loadFiles();
+    document.getElementById('addExamBtn').onclick = () => {
+      const title = document.getElementById('examTitle').value.trim();
+      const date = document.getElementById('examDate').value;
+      if (!title || !date) return;
+      state.exams.push({ title, date });
+      document.getElementById('examTitle').value = '';
+      persist();
+      renderExams();
+    };
+
+    document.getElementById('addAttBtn').onclick = () => {
+      const subject = document.getElementById('attSubject').value.trim();
+      if (!subject) return;
+      state.attendance.push({ subject, attended: 0, total: 0 });
+      document.getElementById('attSubject').value = '';
+      persist();
+      renderAttendance();
+    };
+
+    document.getElementById('addSgpaBtn').onclick = () => {
+      const subject = document.getElementById('sgpaSub').value.trim();
+      const credits = parseFloat(document.getElementById('sgpaCred').value);
+      const grade = parseFloat(document.getElementById('sgpaGrade').value);
+      if (!subject || !credits) return;
+      state.sgpa.push({ subject, credits, grade });
+      document.getElementById('sgpaSub').value = '';
+      document.getElementById('sgpaCred').value = '';
+      persist();
+      renderSgpa();
+    };
+
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'btech-hub-backup.json';
+      a.click();
+    };
+
+    document.getElementById('importInput').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          state.exams = Array.isArray(parsed.exams) ? parsed.exams : [];
+          state.attendance = Array.isArray(parsed.attendance) ? parsed.attendance : [];
+          state.sgpa = Array.isArray(parsed.sgpa) ? parsed.sgpa : [];
+          persist();
+          renderExams();
+          renderAttendance();
+          renderSgpa();
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+    };
+
+    syncIdChip();
+    renderExams();
+    renderAttendance();
+    renderSgpa();
   </script>
-
-  <div id="welcome-screen" class="welcome-overlay">
-    <div class="welcome-card">
-      <div class="welcome-badge">B.TECH 1ST YEAR HUB</div>
-      <p class="welcome-greet">Namaste <span id="welcome-user-label">Yogesh</span>!</p>
-      <h1>Welcome to Your Personal College Dashboard</h1>
-      <p class="welcome-sub">Track your Attendance, SGPA, Exams, Assignments &amp; Study Vault in one place.</p>
-      <input id="student-name" type="text" placeholder="Enter your name (e.g., Yogesh)" />
-      <button id="enter-hub-btn" type="button">Enter Dashboard</button>
-      <div class="welcome-meta">
-        <span>Local &amp; Offline Safe</span>
-        <span>JSON Backup Enabled</span>
-        <span>v1.1 Live</span>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
 </body>
 </html>
