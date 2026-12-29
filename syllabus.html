@@ -1,66 +1,338 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syllabus — Btech-hub</title>
+  <title>Syllabus Tracker • BTech Hub</title>
   <style>
-    body { font-family: system-ui, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px; }
-    .wrap { max-width:720px; margin:0 auto; }
-    nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; }
-    select, textarea, button { padding:8px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; }
-    button { background:#0f172a; color:#fff; border:none; cursor:pointer; }
+    :root {
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.85);
+      --card: rgba(18, 28, 49, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --gold: #f5c76b;
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --pink: #f472b6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(52, 211, 153, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(244, 114, 182, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.16), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    .lux-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(245, 199, 107, 0.18), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(245, 199, 107, 0.42);
+      color: var(--text);
+    }
+
+    .id-chip-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      color: #090d16;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .id-chip-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .id-chip-meta { display: flex; flex-direction: column; line-height: 1.15; }
+    .id-chip-name { font-size: 13px; font-weight: 700; }
+    .id-chip-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 26px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-wrap p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+    .lux-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px;
+      margin: 6px 0 24px;
+      border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .lux-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 12px;
+    }
+
+    .lux-nav a svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .lux-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .lux-nav a.active {
+      color: #090d16;
+      background: linear-gradient(135deg, var(--gold), #fde68a);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    input, select {
+      background: #090f1d;
+      color: var(--text);
+      border: 1px solid #2b3a55;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-grad {
+      background: linear-gradient(135deg, #10b981, #06b6d4, #8b5cf6);
+      color: #fff;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      background: #090f1d;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #22d3ee, #a78bfa);
+      transition: width 0.25s ease;
+    }
+
+    .topics {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .topic {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(9, 15, 29, 0.78);
+      border: 1px solid var(--border);
+    }
+
+    .topic label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67e8f9;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a href="/">Vault</a>
-      <a href="/id-card.html">ID Card</a>
-      <a href="/syllabus.html">Syllabus</a>
-      <a href="/tools.html">Timer & Alerts</a>
+  <div class="container">
+    <header class="lux-header">
+      <div class="brand-left">
+        <a href="/id-card.html" class="id-chip">
+          <span class="id-chip-avatar" id="navAvatar">BJ</span>
+          <span class="id-chip-meta">
+            <span class="id-chip-name" id="navStudentName">Student ID</span>
+            <span class="id-chip-sub" id="navStudentRoll">Tap to edit</span>
+          </span>
+        </a>
+        <div class="title-wrap">
+          <h1>Syllabus Tracker</h1>
+          <p>Units &amp; topics progress with auto-save</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="lux-nav">
+      <a href="/">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>Vault</span>
+      </a>
+      <a href="/id-card.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+        <span>ID Card</span>
+      </a>
+      <a href="/syllabus.html" class="active">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Syllabus</span>
+      </a>
+      <a href="/tools.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5"/></svg>
+        <span>Timers</span>
+      </a>
     </nav>
 
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Semester Syllabus & Notes</strong>
-        <select id="sem">
-          <option value="Sem 1">Sem 1</option>
-          <option value="Sem 2">Sem 2</option>
-          <option value="Sem 3">Sem 3</option>
-          <option value="Sem 4">Sem 4</option>
-        </select>
+    <section class="panel">
+      <div class="row">
+        <input id="subInput" type="text" placeholder="Subject (e.g. Engineering Maths)" />
+        <input id="topicInput" type="text" placeholder="Topic / Unit (e.g. Unit 1 - Matrices)" />
+        <button class="btn-grad" id="addTopicBtn" type="button">Add Topic</button>
       </div>
-      <textarea id="notes" rows="7" style="width:100%; margin-top:10px; box-sizing:border-box;" placeholder="Is semester ka syllabus, subjects, aur important links yahan likho..."></textarea>
-      <div style="margin-top:10px;">
-        <button id="saveBtn" type="button">Save Notes</button>
-        <span id="status" style="margin-left:8px; font-size:13px; color:#475569;"></span>
-      </div>
+      <div style="margin-top:12px;font-size:13px;color:#cbd5e1;" id="progressText">Completed: 0 / 0 (0%)</div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="topics" id="topicList"></div>
     </section>
   </div>
 
   <script>
     const KEY = 'btech_hub_syllabus_v1';
-    const semEl = document.getElementById('sem');
-    const notesEl = document.getElementById('notes');
-    const statusEl = document.getElementById('status');
+    const ID_KEY = 'btech_hub_id_card_v2';
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { items = []; }
 
-    function load() {
-      const all = JSON.parse(localStorage.getItem(KEY) || '{}');
-      notesEl.value = all[semEl.value] || '';
-      statusEl.textContent = '';
+    function syncIdChip() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ID_KEY) || 'null');
+        if (!saved) return;
+        const av = document.getElementById('navAvatar');
+        if (saved.fullName) document.getElementById('navStudentName').textContent = saved.fullName;
+        if (saved.rollNo) document.getElementById('navStudentRoll').textContent = saved.rollNo;
+        if (saved.photoDataUrl && av) av.innerHTML = `<img src="${saved.photoDataUrl}" alt="Profile" />`;
+      } catch (_) {}
     }
 
-    semEl.onchange = load;
-    document.getElementById('saveBtn').onclick = () => {
-      const all = JSON.parse(localStorage.getItem(KEY) || '{}');
-      all[semEl.value] = notesEl.value;
-      localStorage.setItem(KEY, JSON.stringify(all));
-      statusEl.textContent = `${semEl.value} saved`;
+    function save() { localStorage.setItem(KEY, JSON.stringify(items)); }
+
+    function render() {
+      const list = document.getElementById('topicList');
+      list.innerHTML = '';
+      let done = 0;
+      items.forEach((it, i) => {
+        if (it.done) done++;
+        const div = document.createElement('div');
+        div.className = 'topic';
+        div.innerHTML = `
+          <label>
+            <input type="checkbox" ${it.done ? 'checked' : ''} />
+            <span style="${it.done ? 'text-decoration:line-through;color:#94a3b8;' : ''}">${it.topic}</span>
+            <span class="badge">${it.subject}</span>
+          </label>
+          <button class="del-btn" type="button">Delete</button>`;
+        div.querySelector('input').onchange = (e) => { it.done = e.target.checked; save(); render(); };
+        div.querySelector('.del-btn').onclick = () => { items.splice(i, 1); save(); render(); };
+        list.appendChild(div);
+      });
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      document.getElementById('progressText').textContent = `Completed: ${done} / ${items.length} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    document.getElementById('addTopicBtn').onclick = () => {
+      const subject = document.getElementById('subInput').value.trim() || 'General';
+      const topic = document.getElementById('topicInput').value.trim();
+      if (!topic) return;
+      items.push({ subject, topic, done: false });
+      document.getElementById('topicInput').value = '';
+      save();
+      render();
     };
 
-    load();
+    syncIdChip();
+    render();
   </script>
 </body>
 </html>
