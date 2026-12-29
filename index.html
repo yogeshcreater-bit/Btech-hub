@@ -110,10 +110,10 @@
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
     const SUPABASE_URL = 'https://encobtecyoiyhcxzadqt.supabase.co';
-    const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
+    const SUPABASE_ANON_KEY = 'sb_publishable_7gzBGYRm06-U8QJ4tEkEUw_vyuHh3ii';
     const BUCKET = 'college-docs';
 
-    const supabase = createClient(sb_publishable_7gzBGYRm06-U8QJ4tEkEUw_vyuHh3ii);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const typeSelect = document.getElementById('vaultType');
     const fileInput = document.getElementById('vaultFile');
