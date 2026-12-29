@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer & Alerts — Btech-hub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; margin-bottom:12px; }
+    input, button { padding:8px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; }
+    button { background:#0f172a; color:#fff; border:none; cursor:pointer; }
+    .alert { background:#fef3c7; border:1px solid #d97706; color:#78350f; padding:10px 12px; border-radius:10px; margin-bottom:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Vault</a>
+      <a href="/id-card.html">ID Card</a>
+      <a href="/syllabus.html">Syllabus</a>
+      <a href="/tools.html">Timer & Alerts</a>
+    </nav>
+
+    <div id="alertBox" class="alert" style="display:none;">
+      <span id="alertText"></span>
+      <button id="enableAlerts" type="button" style="margin-left:8px;">Enable Alerts</button>
+    </div>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Focus Timer</strong>
+        <div>
+          <span id="timer" style="font-family:monospace; margin-right:8px;">25:00</span>
+          <button id="toggle" type="button">Start</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <strong>Pinned Links</strong>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <input id="title" placeholder="Title" />
+        <input id="url" placeholder="https://..." style="flex:1; min-width:160px;" />
+        <button id="pinBtn" type="button">Pin</button>
+      </div>
+      <ul id="list" style="margin-top:10px; padding-left:18px;"></ul>
+    </section>
+  </div>
+
+  <script>
+    const PINS_KEY = 'btech_hub_pins_v1';
+    const $ = (id) => document.getElementById(id);
+
+    function getTasks() {
+      for (const k of ['assignments', 'tasks', 'btech_assignments', 'lab_files']) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(k) || '[]');
+          if (Array.isArray(arr) && arr.length) return arr;
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    function checkAlerts() {
+      const today = new Date().toISOString().slice(0, 10);
+      const pending = getTasks().filter(t => !t.done && !t.completed);
+      const overdue = pending.filter(t => t.dueDate && t.dueDate < today).length;
+      const dueToday = pending.filter(t => t.dueDate === today).length;
+      if (!overdue && !dueToday) { $('alertBox').style.display = 'none'; return; }
+      $('alertBox').style.display = 'block';
+      $('alertText').textContent = `Alert: ${overdue} overdue, ${dueToday} due today.`;
+      if ('Notification' in window && Notification.permission === 'granted' && !localStorage.getItem('alert_' + today)) {
+        new Notification('Btech-hub', { body: $('alertText').textContent });
+        localStorage.setItem('alert_' + today, '1');
+      }
+    }
+
+    $('enableAlerts').onclick = async () => {
+      if ('Notification' in window) await Notification.requestPermission();
+      checkAlerts();
+    };
+
+    function renderPins() {
+      const pins = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
+      $('list').innerHTML = '';
+      pins.forEach((p, i) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = p.title;
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = '×'; del.style.marginLeft = '8px';
+        del.onclick = () => { pins.splice(i, 1); localStorage.setItem(PINS_KEY, JSON.stringify(pins)); renderPins(); };
+        li.append(a, del); $('list').appendChild(li);
+      });
+    }
+
+    $('pinBtn').onclick = () => {
+      const title = $('title').value.trim();
+      const url = $('url').value.trim();
+      if (!title || !/^https?:\/\//i.test(url)) return;
+      const pins = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
+      pins.push({ title, url });
+      localStorage.setItem(PINS_KEY, JSON.stringify(pins));
+      $('title').value = ''; $('url').value = '';
+      renderPins();
+    };
+
+    let sec = 1500, id = null;
+    const fmt = () => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    $('toggle').onclick = () => {
+      if (id) { clearInterval(id); id = null; $('toggle').textContent = 'Start'; return; }
+      $('toggle').textContent = 'Pause';
+      id = setInterval(() => { if (sec <= 0) { clearInterval(id); id = null; $('toggle').textContent = 'Start'; return; } sec--; $('timer').textContent = fmt(); }, 1000);
+    };
+    $('reset').onclick = () => { clearInterval(id); id = null; sec = 1500; $('timer').textContent = fmt(); $('toggle').textContent = 'Start'; };
+
+    checkAlerts(); renderPins();
+  </script>
+</body>
+</html>
