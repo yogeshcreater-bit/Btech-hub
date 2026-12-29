@@ -10,7 +10,7 @@
   <div class="container">
     <header class="top-bar">
       <div>
-        <h1>🎓 B.Tech 1st Year Hub</h1>
+        <h1>B.Tech 1st Year Hub</h1>
         <p class="subtitle">All-in-One Student Dashboard (Offline Auto-Save)</p>
       </div>
       <div class="backup-actions">
@@ -24,7 +24,7 @@
 
     <!-- Exam Countdown -->
     <div class="card">
-      <h2>⏳ Exam Countdown</h2>
+      <h2>Exam Countdown</h2>
       <div class="input-group">
         <input type="text" id="examName" placeholder="Exam / Practical (e.g. End-Sem Maths)" />
         <input type="date" id="examDate" />
@@ -35,7 +35,7 @@
 
     <!-- Attendance + Bunk Calculator -->
     <div class="card">
-      <h2>📊 Attendance & Bunk Calculator (75% Target)</h2>
+      <h2>Attendance &amp; Bunk Calculator (75% Target)</h2>
       <div class="input-group">
         <input type="text" id="subjectName" placeholder="Subject name (e.g. Maths)" />
         <button onclick="addSubject()">Add</button>
@@ -45,7 +45,7 @@
 
     <!-- Target SGPA Simulator -->
     <div class="card">
-      <h2>🧮 Target SGPA Simulator</h2>
+      <h2>Target SGPA Simulator</h2>
       <div class="input-group">
         <input type="text" id="gpaSub" placeholder="Subject" />
         <input type="number" id="gpaCredits" placeholder="Credits" min="1" max="6" step="0.5" />
@@ -68,7 +68,7 @@
 
     <!-- Assignment & Lab File Tracker -->
     <div class="card">
-      <h2>📝 Assignments & Lab Files</h2>
+      <h2>Assignments &amp; Lab Files</h2>
       <div class="input-group">
         <input type="text" id="taskSub" placeholder="Subject (e.g. BEE)" />
         <input type="text" id="taskTitle" placeholder="Task / Lab file name" />
@@ -80,7 +80,7 @@
 
     <!-- Notes & Links Vault -->
     <div class="card">
-      <h2>📚 Notes, Syllabus & Links Vault</h2>
+      <h2>Notes, Syllabus &amp; Links Vault</h2>
       <div class="input-group">
         <input type="text" id="noteSub" placeholder="Subject (e.g. Physics)" />
         <input type="text" id="noteTitle" placeholder="Title (e.g. Unit 1 PDF)" />
@@ -89,96 +89,154 @@
       </div>
       <div id="noteList"></div>
     </div>
+
+    <section id="cloud-vault" style="max-width:760px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;">
+      <h3>Cloud PDF &amp; Image Vault</h3>
+      <p style="font-size:14px;opacity:0.85;">Syllabus PDF ya notice image (JPG, PNG, WebP) choose karo.</p>
+
+      <select id="vaultType" style="padding:6px;margin-right:8px;">
+        <option value="all">PDF + Images</option>
+        <option value="pdf">Sirf PDF</option>
+        <option value="image">Sirf Image</option>
+      </select>
+      <input type="file" id="vaultFile" accept="application/pdf,.pdf,image/*" />
+      <button id="uploadBtn" type="button">Upload to Cloud</button>
+      <p id="vaultStatus"></p>
+      <ul id="vaultList" style="list-style:none;padding:0;"></ul>
+    </section>
   </div>
-<div id="noteList"></div>
-  </div>
-</div>
-<section id="cloud-vault" style="max-width:760px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;">
-  <h3>Cloud PDF & Image Vault</h3>
-  <p style="font-size:14px;opacity:0.85;">Syllabus PDF ya notice image (JPG, PNG, WebP) choose karo.</p>
 
-  <select id="vaultType" style="padding:6px;margin-right:8px;">
-    <option value="all">PDF + Images</option>
-    <option value="pdf">Sirf PDF</option>
-    <option value="image">Sirf Image</option>
-  </select>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  <input type="file" id="vaultFile" accept="application/pdf,.pdf,image/*" />
-  <button id="uploadBtn" type="button">Upload to Cloud</button>
-  <p id="vaultStatus"></p>
-  <ul id="vaultList" style="list-style:none;padding:0;"></ul>
-</section>
+    const SUPABASE_URL = 'https://encobtecyoiyhcxzadqt.supabase.co';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
+    const BUCKET = 'college-docs';
 
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const supabase = createClient(sb_publishable_7gzBGYRm06-U8QJ4tEkEUw_vyuHh3ii);
 
-  const SUPABASE_URL = 'https://encobtecyoiyhcxzadqt.supabase.co';
-  const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_PUBLIC_KEY_HERE';
-  const BUCKET = 'college-docs';
+    const typeSelect = document.getElementById('vaultType');
+    const fileInput = document.getElementById('vaultFile');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const statusEl = document.getElementById('vaultStatus');
+    const listEl = document.getElementById('vaultList');
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  const typeSelect = document.getElementById('vaultType');
-  const fileInput = document.getElementById('vaultFile');
-  const uploadBtn = document.getElementById('uploadBtn');
-  const statusEl = document.getElementById('vaultStatus');
-  const listEl = document.getElementById('vaultList');
-
-  typeSelect.addEventListener('change', () => {
-    if (typeSelect.value === 'pdf') {
-      fileInput.accept = 'application/pdf,.pdf';
-    } else if (typeSelect.value === 'image') {
-      fileInput.accept = 'image/*';
-    } else {
-      fileInput.accept = 'application/pdf,.pdf,image/*';
-    }
-    fileInput.value = '';
-  });
-
-  function isImageFile(name) {
-    return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
-  }
-
-  async function loadFiles() {
-    listEl.innerHTML = 'Loading...';
-    const { data, error } = await supabase.storage.from(BUCKET).list('', {
-      limit: 100,
-      sortBy: { column: 'created_at', order: 'desc' }
+    typeSelect.addEventListener('change', () => {
+      if (typeSelect.value === 'pdf') {
+        fileInput.accept = 'application/pdf,.pdf';
+      } else if (typeSelect.value === 'image') {
+        fileInput.accept = 'image/*';
+      } else {
+        fileInput.accept = 'application/pdf,.pdf,image/*';
+      }
+      fileInput.value = '';
     });
 
-    if (error) {
-      listEl.innerHTML = `<li>Error: ${error.message}</li>`;
-      return;
+    function isImageFile(name) {
+      return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name);
     }
 
-    listEl.innerHTML = '';
-    for (const item of data || []) {
-      if (!item.name || item.name === '.emptyFolderPlaceholder') continue;
-      const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(item.name);
+    function setStatus(msg, isError = false) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.style.color = isError ? '#f87171' : '#38bdf8';
+    }
 
-      const li = document.createElement('li');
-      li.style.cssText = 'display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px;border:1px solid #334155;border-radius:8px;';
+    async function loadFiles() {
+      if (!listEl) return;
+      listEl.innerHTML = '<li>Loading...</li>';
 
-      const preview = isImageFile(item.name)
-        ? `<img src="${pub.publicUrl}" alt="${item.name}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;" />`
-        : `<span style="padding:8px 10px;border:1px solid #64748b;border-radius:6px;font-size:12px;">PDF</span>`;
-</script>
-<div id="welcome-screen" class="welcome-overlay">
-  <div class="welcome-card">
-    <div class="welcome-badge">B.TECH 1ST YEAR HUB</div>
-    <p class="welcome-greet">Namaste <span id="welcome-user-label">Yogesh</span>! 👋</p>
-    <h1>Welcome to Your Personal College Dashboard</h1>
-    <p class="welcome-sub">Track your Attendance, SGPA, Exams, Assignments &amp; Study Vault in one place.</p>
-    <input id="student-name" type="text" placeholder="Enter your name (e.g., Yogesh)" />
-    <button id="enter-hub-btn" type="button">👉 Enter Dashboard</button>
-    <div class="welcome-meta">
-      <span>🔒 Local &amp; Offline Safe</span>
-      <span>💾 JSON Backup Enabled</span>
-      <span>v1.1 Live</span>
+      const { data, error } = await supabase.storage.from(BUCKET).list('', {
+        limit: 100,
+        sortBy: { column: 'created_at', order: 'desc' }
+      });
+
+      if (error) {
+        listEl.innerHTML = `<li>Error: ${error.message}</li>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      for (const item of data || []) {
+        if (!item.name || item.name === '.emptyFolderPlaceholder') continue;
+        const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(item.name);
+
+        const li = document.createElement('li');
+        li.style.cssText = 'display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px;border:1px solid #334155;border-radius:8px;';
+
+        const preview = isImageFile(item.name)
+          ? `<img src="${pub.publicUrl}" alt="${item.name}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;" />`
+          : `<span style="padding:8px 10px;border:1px solid #64748b;border-radius:6px;font-size:12px;">PDF</span>`;
+
+        const link = document.createElement('a');
+        link.href = pub.publicUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.name;
+        link.style.cssText = 'color:#e2e8f0;text-decoration:none;flex:1;word-break:break-all;';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.onclick = async () => {
+          const { error: delErr } = await supabase.storage.from(BUCKET).remove([item.name]);
+          if (delErr) {
+            setStatus(`Delete failed: ${delErr.message}`, true);
+            return;
+          }
+          setStatus(`Deleted: ${item.name}`);
+          loadFiles();
+        };
+
+        li.innerHTML = preview;
+        li.append(link, delBtn);
+        listEl.appendChild(li);
+      }
+    }
+
+    uploadBtn?.addEventListener('click', async () => {
+      const file = fileInput?.files?.[0];
+      if (!file) {
+        setStatus('Pehle file choose karo.', true);
+        return;
+      }
+
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      setStatus('Uploading...');
+
+      const { error } = await supabase.storage.from(BUCKET).upload(safeName, file, {
+        upsert: false
+      });
+
+      if (error) {
+        setStatus(`Upload failed: ${error.message}`, true);
+        return;
+      }
+
+      fileInput.value = '';
+      setStatus(`Uploaded: ${safeName}`);
+      loadFiles();
+    });
+
+    loadFiles();
+  </script>
+
+  <div id="welcome-screen" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-badge">B.TECH 1ST YEAR HUB</div>
+      <p class="welcome-greet">Namaste <span id="welcome-user-label">Yogesh</span>!</p>
+      <h1>Welcome to Your Personal College Dashboard</h1>
+      <p class="welcome-sub">Track your Attendance, SGPA, Exams, Assignments &amp; Study Vault in one place.</p>
+      <input id="student-name" type="text" placeholder="Enter your name (e.g., Yogesh)" />
+      <button id="enter-hub-btn" type="button">Enter Dashboard</button>
+      <div class="welcome-meta">
+        <span>Local &amp; Offline Safe</span>
+        <span>JSON Backup Enabled</span>
+        <span>v1.1 Live</span>
+      </div>
     </div>
   </div>
-</div>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
