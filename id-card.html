@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Card — Btech-hub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:10px; }
+    input, button { padding:8px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; }
+    button { background:#0f172a; color:#fff; border:none; cursor:pointer; }
+    .avatar { width:80px; height:80px; border-radius:12px; object-fit:cover; background:#e2e8f0; border:1px solid #cbd5e1; }
+    .pill { padding:2px 8px; border:1px solid #cbd5e1; border-radius:999px; font-size:12px; background:#f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Vault</a>
+      <a href="/id-card.html">ID Card</a>
+      <a href="/syllabus.html">Syllabus</a>
+      <a href="/tools.html">Timer & Alerts</a>
+    </nav>
+
+    <section class="card">
+      <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+        <img id="photo" class="avatar" src="" alt="Student Photo" />
+        <div>
+          <strong id="dName" style="font-size:18px;">B.Tech Student</strong>
+          <span id="dSem" class="pill">Sem 1</span>
+          <span id="dPending" class="pill">0 Pending</span>
+          <div id="dMeta" style="font-size:13px; color:#475569; margin-top:4px;">Branch • Roll No.</div>
+          <div id="dCountdown" style="font-size:13px; color:#334155; margin-top:2px;">Semester end date set karo</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <input id="name" placeholder="Naam" />
+        <input id="branch" placeholder="Branch (e.g. CSE)" />
+        <input id="roll" placeholder="Roll No." />
+        <input id="sem" placeholder="Semester (e.g. Sem 1)" />
+        <input id="semEnd" type="date" />
+        <input id="photoUrl" placeholder="Photo URL (public link)" />
+      </div>
+      <button id="saveBtn" type="button" style="margin-top:10px;">Save ID Card</button>
+    </section>
+  </div>
+
+  <script>
+    const KEY = 'btech_hub_profile_v1';
+    const $ = (id) => document.getElementById(id);
+
+    function getPending() {
+      for (const k of ['assignments', 'tasks', 'btech_assignments', 'lab_files']) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(k) || '[]');
+          if (Array.isArray(arr) && arr.length) return arr.filter(t => !t.done && !t.completed).length;
+        } catch (_) {}
+      }
+      return 0;
+    }
+
+    function render() {
+      const p = JSON.parse(localStorage.getItem(KEY) || '{}');
+      $('dName').textContent = p.name || 'B.Tech Student';
+      $('dSem').textContent = p.sem || 'Sem 1';
+      $('dPending').textContent = `${getPending()} Pending`;
+      $('dMeta').textContent = `${p.branch || 'Branch'} • ${p.roll || 'Roll No.'}`;
+      if (p.photoUrl) $('photo').src = p.photoUrl;
+      if (p.semEnd) {
+        const days = Math.ceil((new Date(p.semEnd + 'T23:59:59') - new Date()) / 86400000);
+        $('dCountdown').textContent = days >= 0 ? `${p.sem || 'Sem'} ends in ${days} day(s)` : `${p.sem || 'Sem'} completed`;
+      }
+      ['name', 'branch', 'roll', 'sem', 'semEnd', 'photoUrl'].forEach(f => { $(f).value = p[f] || ''; });
+    }
+
+    $('saveBtn').onclick = () => {
+      const p = {};
+      ['name', 'branch', 'roll', 'sem', 'semEnd', 'photoUrl'].forEach(f => { p[f] = $(f).value.trim(); });
+      p.sem = p.sem || 'Sem 1';
+      localStorage.setItem(KEY, JSON.stringify(p));
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
