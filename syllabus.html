@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus — Btech-hub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; }
+    select, textarea, button { padding:8px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; }
+    button { background:#0f172a; color:#fff; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Vault</a>
+      <a href="/id-card.html">ID Card</a>
+      <a href="/syllabus.html">Syllabus</a>
+      <a href="/tools.html">Timer & Alerts</a>
+    </nav>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Semester Syllabus & Notes</strong>
+        <select id="sem">
+          <option value="Sem 1">Sem 1</option>
+          <option value="Sem 2">Sem 2</option>
+          <option value="Sem 3">Sem 3</option>
+          <option value="Sem 4">Sem 4</option>
+        </select>
+      </div>
+      <textarea id="notes" rows="7" style="width:100%; margin-top:10px; box-sizing:border-box;" placeholder="Is semester ka syllabus, subjects, aur important links yahan likho..."></textarea>
+      <div style="margin-top:10px;">
+        <button id="saveBtn" type="button">Save Notes</button>
+        <span id="status" style="margin-left:8px; font-size:13px; color:#475569;"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const KEY = 'btech_hub_syllabus_v1';
+    const semEl = document.getElementById('sem');
+    const notesEl = document.getElementById('notes');
+    const statusEl = document.getElementById('status');
+
+    function load() {
+      const all = JSON.parse(localStorage.getItem(KEY) || '{}');
+      notesEl.value = all[semEl.value] || '';
+      statusEl.textContent = '';
+    }
+
+    semEl.onchange = load;
+    document.getElementById('saveBtn').onclick = () => {
+      const all = JSON.parse(localStorage.getItem(KEY) || '{}');
+      all[semEl.value] = notesEl.value;
+      localStorage.setItem(KEY, JSON.stringify(all));
+      statusEl.textContent = `${semEl.value} saved`;
+    };
+
+    load();
+  </script>
+</body>
+</html>
