@@ -1,123 +1,221 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timer & Alerts — Btech-hub</title>
+  <title>Timers &amp; Alerts • BTech Hub</title>
   <style>
-    body { font-family: system-ui, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px; }
-    .wrap { max-width:720px; margin:0 auto; }
-    nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .card { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:16px; margin-bottom:12px; }
-    input, button { padding:8px 10px; border-radius:8px; border:1px solid #94a3b8; font-size:14px; }
-    button { background:#0f172a; color:#fff; border:none; cursor:pointer; }
-    .alert { background:#fef3c7; border:1px solid #d97706; color:#78350f; padding:10px 12px; border-radius:10px; margin-bottom:12px; }
+    :root {
+      --bg: #060913;
+      --surface: rgba(15, 23, 42, 0.85);
+      --card: rgba(18, 28, 49, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --gold: #f5c76b;
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(251, 113, 133, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(34, 211, 238, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 20px 18px 56px; }
+    .lux-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .id-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 6px; border-radius: 999px; text-decoration: none;
+      background: linear-gradient(135deg, rgba(245, 199, 107, 0.18), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(245, 199, 107, 0.42); color: var(--text);
+    }
+
+    .id-chip-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      color: #090d16; font-weight: 900; font-size: 13px;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+    }
+
+    .id-chip-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .id-chip-meta { display: flex; flex-direction: column; line-height: 1.15; }
+    .id-chip-name { font-size: 13px; font-weight: 700; }
+    .id-chip-sub { font-size: 11px; color: var(--gold); font-weight: 600; }
+
+    .title-wrap h1 {
+      margin: 0; font-size: 26px;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--cyan));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .title-wrap p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+    .lux-nav {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 6px; margin: 6px 0 24px; border-radius: 16px;
+      background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border);
+    }
+
+    .lux-nav a {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      color: #cbd5e1; font-size: 13.5px; font-weight: 600; padding: 9px 14px; border-radius: 12px;
+    }
+
+    .lux-nav a svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    .lux-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .lux-nav a.active { color: #090d16; background: linear-gradient(135deg, var(--gold), #fde68a); }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px;
+    }
+
+    .clock {
+      font-size: 48px; font-weight: 900; text-align: center; margin: 18px 0;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    input {
+      background: #090f1d; color: var(--text); border: 1px solid #2b3a55;
+      border-radius: 12px; padding: 10px 12px; font-size: 14px; flex: 1; min-width: 120px;
+    }
+
+    button { border: none; border-radius: 12px; padding: 10px 15px; font-weight: 700; cursor: pointer; }
+    .btn-start { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+    .btn-stop { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-alert { background: linear-gradient(135deg, #f43f5e, #f59e0b); color: #fff; }
+
+    .alerts { margin-top: 14px; display: grid; gap: 8px; }
+    .alert-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px; background: rgba(9, 15, 29, 0.78);
+      border: 1px solid var(--border); font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <a href="/">Vault</a>
-      <a href="/id-card.html">ID Card</a>
-      <a href="/syllabus.html">Syllabus</a>
-      <a href="/tools.html">Timer & Alerts</a>
-    </nav>
-
-    <div id="alertBox" class="alert" style="display:none;">
-      <span id="alertText"></span>
-      <button id="enableAlerts" type="button" style="margin-left:8px;">Enable Alerts</button>
-    </div>
-
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Focus Timer</strong>
-        <div>
-          <span id="timer" style="font-family:monospace; margin-right:8px;">25:00</span>
-          <button id="toggle" type="button">Start</button>
-          <button id="reset" type="button">Reset</button>
+  <div class="container">
+    <header class="lux-header">
+      <div class="brand-left">
+        <a href="/id-card.html" class="id-chip">
+          <span class="id-chip-avatar" id="navAvatar">BJ</span>
+          <span class="id-chip-meta">
+            <span class="id-chip-name" id="navStudentName">Student ID</span>
+            <span class="id-chip-sub" id="navStudentRoll">Tap to edit</span>
+          </span>
+        </a>
+        <div class="title-wrap">
+          <h1>Timers &amp; Alerts</h1>
+          <p>Pomodoro focus timer &amp; quick study reminders</p>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="card">
-      <strong>Pinned Links</strong>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-        <input id="title" placeholder="Title" />
-        <input id="url" placeholder="https://..." style="flex:1; min-width:160px;" />
-        <button id="pinBtn" type="button">Pin</button>
-      </div>
-      <ul id="list" style="margin-top:10px; padding-left:18px;"></ul>
-    </section>
+    <nav class="lux-nav">
+      <a href="/">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>Vault</span>
+      </a>
+      <a href="/id-card.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+        <span>ID Card</span>
+      </a>
+      <a href="/syllabus.html">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Syllabus</span>
+      </a>
+      <a href="/tools.html" class="active">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2h5"/></svg>
+        <span>Timers</span>
+      </a>
+    </nav>
+
+    <div class="grid">
+      <section class="panel">
+        <h2 style="margin:0;">Focus Timer</h2>
+        <div class="clock" id="clock">25:00</div>
+        <div class="row">
+          <button class="btn-start" id="startBtn" type="button">Start</button>
+          <button class="btn-stop" id="pauseBtn" type="button">Pause</button>
+          <button class="btn-stop" id="resetBtn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin:0 0 12px;">Quick Alerts</h2>
+        <div class="row">
+          <input id="alertText" type="text" placeholder="Reminder (e.g. Revise Lab)" />
+          <input id="alertMins" type="number" min="1" max="240" value="15" style="max-width:90px;" />
+          <button class="btn-alert" id="addAlertBtn" type="button">Set</button>
+        </div>
+        <div class="alerts" id="alertList"></div>
+      </section>
+    </div>
   </div>
 
   <script>
-    const PINS_KEY = 'btech_hub_pins_v1';
-    const $ = (id) => document.getElementById(id);
+    const ID_KEY = 'btech_hub_id_card_v2';
+    let remaining = 25 * 60;
+    let interval = null;
 
-    function getTasks() {
-      for (const k of ['assignments', 'tasks', 'btech_assignments', 'lab_files']) {
-        try {
-          const arr = JSON.parse(localStorage.getItem(k) || '[]');
-          if (Array.isArray(arr) && arr.length) return arr;
-        } catch (_) {}
-      }
-      return [];
+    function syncIdChip() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ID_KEY) || 'null');
+        if (!saved) return;
+        const av = document.getElementById('navAvatar');
+        if (saved.fullName) document.getElementById('navStudentName').textContent = saved.fullName;
+        if (saved.rollNo) document.getElementById('navStudentRoll').textContent = saved.rollNo;
+        if (saved.photoDataUrl && av) av.innerHTML = `<img src="${saved.photoDataUrl}" alt="Profile" />`;
+      } catch (_) {}
     }
 
-    function checkAlerts() {
-      const today = new Date().toISOString().slice(0, 10);
-      const pending = getTasks().filter(t => !t.done && !t.completed);
-      const overdue = pending.filter(t => t.dueDate && t.dueDate < today).length;
-      const dueToday = pending.filter(t => t.dueDate === today).length;
-      if (!overdue && !dueToday) { $('alertBox').style.display = 'none'; return; }
-      $('alertBox').style.display = 'block';
-      $('alertText').textContent = `Alert: ${overdue} overdue, ${dueToday} due today.`;
-      if ('Notification' in window && Notification.permission === 'granted' && !localStorage.getItem('alert_' + today)) {
-        new Notification('Btech-hub', { body: $('alertText').textContent });
-        localStorage.setItem('alert_' + today, '1');
-      }
+    function drawClock() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      document.getElementById('clock').textContent = `${m}:${s}`;
     }
 
-    $('enableAlerts').onclick = async () => {
-      if ('Notification' in window) await Notification.requestPermission();
-      checkAlerts();
+    document.getElementById('startBtn').onclick = () => {
+      if (interval) return;
+      interval = setInterval(() => {
+        if (remaining > 0) { remaining--; drawClock(); }
+        else { clearInterval(interval); interval = null; alert('Focus session complete!'); }
+      }, 1000);
     };
 
-    function renderPins() {
-      const pins = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
-      $('list').innerHTML = '';
-      pins.forEach((p, i) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = p.title;
-        const del = document.createElement('button');
-        del.type = 'button'; del.textContent = '×'; del.style.marginLeft = '8px';
-        del.onclick = () => { pins.splice(i, 1); localStorage.setItem(PINS_KEY, JSON.stringify(pins)); renderPins(); };
-        li.append(a, del); $('list').appendChild(li);
-      });
-    }
+    document.getElementById('pauseBtn').onclick = () => { clearInterval(interval); interval = null; };
+    document.getElementById('resetBtn').onclick = () => { clearInterval(interval); interval = null; remaining = 25 * 60; drawClock(); };
 
-    $('pinBtn').onclick = () => {
-      const title = $('title').value.trim();
-      const url = $('url').value.trim();
-      if (!title || !/^https?:\/\//i.test(url)) return;
-      const pins = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
-      pins.push({ title, url });
-      localStorage.setItem(PINS_KEY, JSON.stringify(pins));
-      $('title').value = ''; $('url').value = '';
-      renderPins();
+    document.getElementById('addAlertBtn').onclick = () => {
+      const text = document.getElementById('alertText').value.trim() || 'Study Alert';
+      const mins = Math.max(1, parseInt(document.getElementById('alertMins').value || '15', 10));
+      const row = document.createElement('div');
+      row.className = 'alert-item';
+      row.innerHTML = `<span><strong>${text}</strong> — ${mins} min</span><button class="btn-stop" type="button">Cancel</button>`;
+      const tid = setTimeout(() => { alert(`Alert: ${text}`); row.remove(); }, mins * 60 * 1000);
+      row.querySelector('button').onclick = () => { clearTimeout(tid); row.remove(); };
+      document.getElementById('alertList').appendChild(row);
+      document.getElementById('alertText').value = '';
     };
 
-    let sec = 1500, id = null;
-    const fmt = () => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    $('toggle').onclick = () => {
-      if (id) { clearInterval(id); id = null; $('toggle').textContent = 'Start'; return; }
-      $('toggle').textContent = 'Pause';
-      id = setInterval(() => { if (sec <= 0) { clearInterval(id); id = null; $('toggle').textContent = 'Start'; return; } sec--; $('timer').textContent = fmt(); }, 1000);
-    };
-    $('reset').onclick = () => { clearInterval(id); id = null; sec = 1500; $('timer').textContent = fmt(); $('toggle').textContent = 'Start'; };
-
-    checkAlerts(); renderPins();
+    syncIdChip();
+    drawClock();
   </script>
 </body>
 </html>
